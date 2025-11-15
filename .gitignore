@@ -1,0 +1,31 @@
+# Dependencies
+/vendor/
+composer.lock
+
+# Environment
+.env
+
+# Storage
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/api-keys/*
+!/storage/api-keys/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+.phpunit.result.cache
+.php-cs-fixer.cache

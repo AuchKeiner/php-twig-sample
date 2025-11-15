@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  frankenphp:
+    image: dunglas/frankenphp:latest
+    container_name: php-legacy-refactor
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/app
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    environment:
+      - SERVER_NAME=:80
+      - FRANKENPHP_CONFIG=worker ./public/index.php
+    working_dir: /app
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
